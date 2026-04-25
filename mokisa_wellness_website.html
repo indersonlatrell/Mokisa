@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mokisa Wellness</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --cream:#F5F0E8;
+    --warm-white:#FAF7F2;
+    --bark:#3D2B1F;
+    --earth:#6B4226;
+    --clay:#A0522D;
+    --sand:#C8A882;
+    --gold:#B8935A;
+    --moss:#4A5240;
+    --light-sand:#E8DCC8;
+  }
+  html{scroll-behavior:smooth;font-size:16px}
+  body{background:var(--warm-white);color:var(--bark);font-family:'Jost',sans-serif;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+  nav.scrolled{background:rgba(61,43,31,.92);backdrop-filter:blur(8px)}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:#fff;letter-spacing:.12em;text-transform:uppercase}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.75rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-btn{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:.45rem 1.4rem;font-family:'Jost',sans-serif;font-size:.7rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+  .nav-btn:hover{background:var(--gold);border-color:var(--gold)}
+
+  /* HERO */
+  #home{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#1a0e08 0%,#3D2B1F 40%,#6B4226 100%)}
+  .hero-texture{position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:4px 4px}
+  .hero-circle{position:absolute;width:600px;height:600px;border:1px solid rgba(184,147,90,.2);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .hero-circle2{position:absolute;width:800px;height:800px;border:1px solid rgba(184,147,90,.1);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .hero-content{position:relative;z-index:2;max-width:800px;padding:2rem}
+  .hero-eyebrow{font-family:'Jost',sans-serif;font-size:.7rem;font-weight:300;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,6.5rem);font-weight:300;line-height:1;color:#fff;margin-bottom:.5rem}
+  .hero-title em{font-style:italic;color:var(--sand)}
+  .hero-subtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2vw,1.5rem);font-weight:300;color:rgba(255,255,255,.6);letter-spacing:.1em;margin-bottom:2.5rem}
+  .hero-cta{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--bark);padding:.85rem 2.5rem;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+  .btn-primary:hover{background:var(--sand)}
+  .btn-outline{background:transparent;color:#fff;padding:.85rem 2.5rem;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:scrollpulse 2s infinite}
+  @keyframes scrollpulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.1)}}
+
+  /* SECTION BASE */
+  section{padding:6rem 3rem}
+  .section-eyebrow{font-size:.68rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--clay);margin-bottom:1rem}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.15;color:var(--bark);margin-bottom:1.5rem}
+  .section-title em{font-style:italic;color:var(--clay)}
+  .section-body{font-size:.95rem;font-weight:300;line-height:1.85;color:#5a4030;max-width:540px}
+  .divider{width:60px;height:1px;background:var(--gold);margin:2rem 0}
+
+  /* ABOUT */
+  #about{background:var(--cream)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto}
+  .about-visual{position:relative}
+  .about-card{background:var(--bark);color:var(--sand);padding:3rem;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;line-height:1.5;font-style:italic;position:relative}
+  .about-card::before{content:'';position:absolute;top:-10px;left:-10px;right:10px;bottom:10px;border:1px solid var(--gold);z-index:-1}
+  .about-tag{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--gold);color:var(--bark);padding:.6rem 1.2rem;font-family:'Jost',sans-serif;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+  .stat-item{padding:1.25rem;border-left:2px solid var(--gold)}
+  .stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--clay)}
+  .stat-label{font-size:.72rem;font-weight:300;letter-spacing:.15em;text-transform:uppercase;color:#7a5a45;margin-top:.25rem}
+
+  /* TREATMENTS */
+  #treatments{background:var(--warm-white)}
+  .treatments-header{text-align:center;max-width:600px;margin:0 auto 4rem;display:flex;flex-direction:column;align-items:center}
+  .treatments-header .section-body{text-align:center}
+  .treatments-header .divider{margin:1.5rem auto}
+  .treatments-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--light-sand);max-width:1100px;margin:0 auto}
+  .treatment-card{background:var(--warm-white);padding:2.5rem 2rem;transition:all .35s;cursor:default;position:relative;overflow:hidden}
+  .treatment-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .4s}
+  .treatment-card:hover{background:var(--cream)}
+  .treatment-card:hover::after{transform:scaleX(1)}
+  .treatment-icon{font-size:1.8rem;margin-bottom:1.25rem;color:var(--clay)}
+  .treatment-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--bark);margin-bottom:.5rem}
+  .treatment-desc{font-size:.85rem;font-weight:300;line-height:1.75;color:#6a4e3a;margin-bottom:1.25rem}
+  .treatment-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--clay)}
+  .treatment-price span{font-size:.7rem;font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.1em;color:#9a7a65}
+  .treatment-badge{display:inline-block;background:var(--bark);color:var(--sand);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;margin-bottom:.75rem}
+
+  /* PACKAGES */
+  #packages{background:var(--bark);color:#fff}
+  #packages .section-title{color:var(--sand)}
+  #packages .section-eyebrow{color:var(--gold)}
+  #packages .section-body{color:rgba(255,255,255,.65)}
+  #packages .divider{background:var(--gold)}
+  .pkg-layout{display:grid;grid-template-columns:1fr 2fr;gap:5rem;max-width:1100px;margin:0 auto;align-items:start}
+  .pkg-tabs{display:flex;flex-direction:column;gap:.5rem}
+  .pkg-tab{background:transparent;border:none;text-align:left;padding:1rem 1.25rem;cursor:pointer;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);transition:all .3s;border-left:2px solid transparent;position:relative}
+  .pkg-tab.active,.pkg-tab:hover{color:var(--gold);border-left-color:var(--gold);background:rgba(255,255,255,.04)}
+  .pkg-panel{display:none}
+  .pkg-panel.active{display:block}
+  .pkg-panel-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--sand);margin-bottom:.5rem}
+  .pkg-panel-desc{font-size:.88rem;font-weight:300;line-height:1.8;color:rgba(255,255,255,.6);margin-bottom:2rem;max-width:500px}
+  .pkg-items{display:flex;flex-direction:column;gap:.75rem}
+  .pkg-item{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border:1px solid rgba(255,255,255,.1);transition:border-color .3s}
+  .pkg-item:hover{border-color:rgba(184,147,90,.4)}
+  .pkg-item-name{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.85)}
+  .pkg-item-detail{font-size:.75rem;font-weight:300;color:rgba(255,255,255,.4);margin-top:.2rem}
+  .pkg-item-price{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:var(--gold);white-space:nowrap}
+  .pkg-cta{margin-top:2rem;padding:1.25rem;background:rgba(184,147,90,.12);border:1px solid rgba(184,147,90,.3);display:flex;justify-content:space-between;align-items:center}
+  .pkg-note{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.4);letter-spacing:.08em}
+  .btn-gold{background:var(--gold);color:var(--bark);padding:.7rem 2rem;font-family:'Jost',sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s}
+  .btn-gold:hover{background:var(--sand)}
+
+  /* KIDS */
+  .kids-section{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:3rem}
+  .kids-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1100px;margin:1.5rem auto 0}
+  .kids-card{border:1px solid rgba(255,255,255,.1);padding:1.5rem}
+  .kids-card-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--sand);margin-bottom:.5rem}
+  .kids-card-desc{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:.75rem}
+  .kids-card-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold)}
+  .kids-card-price small{font-family:'Jost',sans-serif;font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.08em}
+
+  /* BOOKING */
+  #booking{background:var(--cream);text-align:center}
+  .booking-inner{max-width:680px;margin:0 auto}
+  .booking-inner .divider{margin:1.5rem auto}
+  .booking-form{background:#fff;padding:3rem;margin-top:3rem;text-align:left}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+  .form-group{display:flex;flex-direction:column;gap:.45rem}
+  .form-group label{font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:#7a5a45}
+  .form-group input,.form-group select,.form-group textarea{background:var(--warm-white);border:1px solid var(--light-sand);padding:.75rem 1rem;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:300;color:var(--bark);outline:none;transition:border-color .3s;-webkit-appearance:none}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+  .form-group textarea{height:90px;resize:none}
+  .form-full{grid-column:1/-1}
+  .form-submit{width:100%;background:var(--bark);color:#fff;padding:1rem;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:300;letter-spacing:.25em;text-transform:uppercase;border:none;cursor:pointer;margin-top:.5rem;transition:background .3s}
+  .form-submit:hover{background:var(--earth)}
+  .booking-alt{margin-top:2rem;font-size:.82rem;font-weight:300;color:#7a5a45;letter-spacing:.05em}
+  .booking-alt a{color:var(--clay);text-decoration:none;border-bottom:1px solid currentColor}
+
+  /* CONTACT / FOOTER */
+  footer{background:#1a0e08;color:rgba(255,255,255,.5);padding:4rem 3rem 2rem}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;max-width:1100px;margin:0 auto 3rem}
+  .footer-brand{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:#fff;letter-spacing:.1em;margin-bottom:.75rem}
+  .footer-tagline{font-size:.78rem;font-weight:300;line-height:1.8;color:rgba(255,255,255,.4);max-width:260px}
+  .footer-col-title{font-size:.65rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+  .footer-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;font-weight:300;transition:color .3s}
+  .footer-links a:hover{color:var(--gold)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;font-size:.72rem}
+  .footer-note{font-size:.7rem;font-weight:300;color:rgba(255,255,255,.25)}
+
+  /* ACTIVE NAV PAGE */
+  .page-section{display:none}
+  .page-section.active-page{display:block}
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav{padding:1rem 1.25rem}
+    .nav-links{display:none}
+    section{padding:4rem 1.25rem}
+    .about-grid,.pkg-layout{grid-template-columns:1fr;gap:2.5rem}
+    .treatments-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .hero-circle,.hero-circle2{display:none}
+    .kids-grid{grid-template-columns:1fr}
+  }
+
+  /* ANIMATIONS */
+  .fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .fade-up.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="nav-logo">Mokisa</div>
+  <ul class="nav-links">
+    <li><a href="#home" onclick="scrollTo('#home')">Home</a></li>
+    <li><a href="#about" onclick="scrollTo('#about')">About</a></li>
+    <li><a href="#treatments" onclick="scrollTo('#treatments')">Treatments</a></li>
+    <li><a href="#packages" onclick="scrollTo('#packages')">Packages</a></li>
+    <li><a href="#booking" onclick="scrollTo('#booking')">Book</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Traditional Maroon Wellness Centre</p>
+    <h1 class="hero-title">Mokisa<br><em>Wellness</em></h1>
+    <p class="hero-subtitle">Experience… Wellness Done Different</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#treatments" onclick="event.preventDefault();document.getElementById('treatments').scrollIntoView({behavior:'smooth'})">Explore Treatments</a>
+      <a class="btn-outline" href="#booking" onclick="event.preventDefault();document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Session</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-up">
+    <div class="about-visual">
+      <div class="about-card">
+        "Rooted in ancestral wisdom, we bring the healing traditions of the Maroon people into a modern wellness sanctuary — where body, spirit, and earth reconnect."
+        <div class="about-tag">Since 2018</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Core Treatments</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Packages</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Natural Herbs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Kids</div>
+          <div class="stat-label">Friendly</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">Where Ancient<br>Tradition <em>Heals</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">Mokisa is Suriname's first Traditional Maroon Wellness Centre — a sacred space where age-old Afro-Surinamese healing rituals meet contemporary care. Our therapists are trained in authentic Maroon techniques, using natural herbal extracts, steam, and skilled touch to restore balance and vitality.</p>
+      <p class="section-body" style="margin-top:1.25rem">From detoxifying Sweti steam baths and Dampu herb wraps, to deep therapeutic Ali Skin massages, every treatment is rooted in the rich botanical knowledge passed down through generations.</p>
+      <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <a class="btn-primary" href="#treatments" onclick="event.preventDefault();document.getElementById('treatments').scrollIntoView({behavior:'smooth'})">Our Treatments</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="treatments-header fade-up">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title">Our <em>Treatments</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">Each treatment draws from Maroon healing traditions — crafted to detoxify, restore, and deeply relax the body and mind. All prices excl. 10% BTW.</p>
+  </div>
+
+  <div class="treatments-grid fade-up">
+    <div class="treatment-card">
+      <div class="treatment-icon">◉</div>
+      <div class="treatment-name">Sweti</div>
+      <p class="treatment-desc">Sweating and steaming with natural herbs. Detoxifies the body through perspiration and opens pores. Stimulates blood circulation and relieves daily stress and fatigue.</p>
+      <div class="treatment-price">SRD 600 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-icon">◈</div>
+      <div class="treatment-name">Dampu</div>
+      <p class="treatment-desc">The body is wrapped with a cloth soaked in hot herbal extract. Dead skin cells are removed and body pores are opened. Promotes complete rest and healthy blood-oxygen circulation.</p>
+      <div class="treatment-price">SRD 700 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-icon">⬡</div>
+      <div class="treatment-name">Ali Skin</div>
+      <p class="treatment-desc">Therapeutic massage using traditional Maroon techniques. Targets chronic neck, shoulder and back pain, cramped muscles and pinched nerves. A combination of deep tissue, pressure point and relax massage.</p>
+      <div class="treatment-price">SRD 800 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-icon">◌</div>
+      <div class="treatment-name">Relax Massage</div>
+      <p class="treatment-desc">A soothing massage with beautifully scented oils to bring the body to rest and restore balance. Perfect for unwinding and melting away tension.</p>
+      <div class="treatment-price">SRD 650 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-icon">◎</div>
+      <div class="treatment-name">Deep Tissue</div>
+      <p class="treatment-desc">Massage for improved body circulation, resolving muscle blockages, stress relief and reducing body pain. Reaches deep muscle layers for lasting relief.</p>
+      <div class="treatment-price">SRD 700 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-icon">✦</div>
+      <div class="treatment-name">Podo Siri (Body Scrub)</div>
+      <p class="treatment-desc">Full body scrub with açaí extract to remove dead skin cells. Improves detoxification and gives the skin a healthy, radiant glow.</p>
+      <div class="treatment-price">SRD 750 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card" style="grid-column:span 2">
+      <div class="treatment-badge">Women's Ritual</div>
+      <div class="treatment-name">Bakapasi — Vaginale Stoom</div>
+      <p class="treatment-desc">A steam bath of cooked traditional herbs for vaginal cleansing. Helps remove remaining blood after childbirth or menstruation and supports uterine contraction. The woman sits on a night pot, covered to the waist with a pangi while the steam rises naturally.</p>
+      <div class="treatment-price">SRD 600 <span>excl. BTW</span></div>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-icon">◯</div>
+      <div class="treatment-name">Full Body Podoscrub</div>
+      <p class="treatment-desc">A thorough full-body scrub that combines exfoliation with our signature herbal techniques for a complete renewal experience.</p>
+      <div class="treatment-price">SRD 750 <span>excl. BTW</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-eyebrow">Curated Experiences</p>
+    <h2 class="section-title">Treatment <em>Packages</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">Combine treatments for a complete wellness journey. All prices excl. 10% BTW.</p>
+
+    <div class="pkg-layout" style="margin-top:3.5rem">
+      <div class="pkg-tabs">
+        <button class="pkg-tab active" onclick="showPkg('traditional')">Traditional</button>
+        <button class="pkg-tab" onclick="showPkg('therapeutic')">Therapeutic</button>
+        <button class="pkg-tab" onclick="showPkg('podo')">Podo</button>
+        <button class="pkg-tab" onclick="showPkg('signature')">Signature</button>
+        <button class="pkg-tab" onclick="showPkg('kids')">Kids</button>
+      </div>
+
+      <div>
+        <!-- Traditional -->
+        <div class="pkg-panel active" id="pkg-traditional">
+          <div class="pkg-panel-title">Traditional Packages</div>
+          <p class="pkg-panel-desc">Classic combinations of our core Maroon treatments — Sweti, Dampu, and massage — crafted for optimal healing and restoration.</p>
+          <div class="pkg-items">
+            <div class="pkg-item"><div><div class="pkg-item-name">Sweti & Dampu</div><div class="pkg-item-detail">90 min</div></div><div class="pkg-item-price">SRD 1,200</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Dampu & Relax</div><div class="pkg-item-detail">120 min</div></div><div class="pkg-item-price">SRD 1,300</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Dampu & Deep Tissue</div><div class="pkg-item-detail">120 min</div></div><div class="pkg-item-price">SRD 1,350</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Sweti & Relax</div><div class="pkg-item-detail">90 min</div></div><div class="pkg-item-price">SRD 1,200</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Sweti, Dampu & Relax</div><div class="pkg-item-detail">150 min</div></div><div class="pkg-item-price">SRD 1,750</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Sweti, Dampu & Deep Tissue</div><div class="pkg-item-detail">150 min</div></div><div class="pkg-item-price">SRD 1,800</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podo, Dampu & Relax</div><div class="pkg-item-detail">150 min</div></div><div class="pkg-item-price">SRD 2,000</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podo, Sweti & Relax</div><div class="pkg-item-detail">120 min</div></div><div class="pkg-item-price">SRD 1,850</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podo, Dampu & Deep Tissue</div><div class="pkg-item-detail">120 min</div></div><div class="pkg-item-price">SRD 2,050</div></div>
+          </div>
+          <div class="pkg-cta">
+            <p class="pkg-note">*Prices excl. 10% BTW</p>
+            <button class="btn-gold" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Package</button>
+          </div>
+        </div>
+
+        <!-- Therapeutic -->
+        <div class="pkg-panel" id="pkg-therapeutic">
+          <div class="pkg-panel-title">Therapeutic Packages</div>
+          <p class="pkg-panel-desc">Combinations of traditional treatments specifically targeting physical ailments — muscle pain, joint issues, and chronic discomfort.</p>
+          <div class="pkg-items">
+            <div class="pkg-item"><div><div class="pkg-item-name">Dampu & Ali Skin</div></div><div class="pkg-item-price">SRD 1,400</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Sweti & Ali Skin</div></div><div class="pkg-item-price">SRD 1,350</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Sweti, Dampu & Ali Skin</div></div><div class="pkg-item-price">SRD 1,900</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podo, Dampu & Ali Skin</div></div><div class="pkg-item-price">SRD 2,100</div></div>
+          </div>
+          <div class="pkg-cta">
+            <p class="pkg-note">*Prices excl. 10% BTW</p>
+            <button class="btn-gold" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Package</button>
+          </div>
+        </div>
+
+        <!-- Podo -->
+        <div class="pkg-panel" id="pkg-podo">
+          <div class="pkg-panel-title">Podo Treatments</div>
+          <p class="pkg-panel-desc">Body scrub treatments using our signature açaí extract formula, combined with our most popular treatments.</p>
+          <div class="pkg-items">
+            <div class="pkg-item"><div><div class="pkg-item-name">Full Body Scrub</div></div><div class="pkg-item-price">SRD 750</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podoscrub & Sweti</div></div><div class="pkg-item-price">SRD 1,250</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podoscrub & Dampu</div></div><div class="pkg-item-price">SRD 1,400</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podoscrub & Relax</div></div><div class="pkg-item-price">SRD 1,350</div></div>
+            <div class="pkg-item"><div><div class="pkg-item-name">Podoscrub & Deep Tissue</div></div><div class="pkg-item-price">SRD 1,400</div></div>
+          </div>
+          <div class="pkg-cta">
+            <p class="pkg-note">*Prices excl. 10% BTW</p>
+            <button class="btn-gold" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Package</button>
+          </div>
+        </div>
+
+        <!-- Signature -->
+        <div class="pkg-panel" id="pkg-signature">
+          <div class="pkg-panel-title">Signature Packages</div>
+          <p class="pkg-panel-desc">Our most celebrated curated experiences — the ultimate expression of traditional Maroon wellness.</p>
+          <div class="pkg-items">
+            <div class="pkg-item" style="border-color:rgba(184,147,90,.5)">
+              <div>
+                <div class="pkg-item-name" style="color:var(--gold)">Package+</div>
+                <div class="pkg-item-detail">Sweti · Dampu · Full Body Podoscrub · Relaxmassage — 150 min</div>
+                <div class="pkg-item-detail" style="margin-top:.35rem;font-style:italic;color:rgba(255,255,255,.5)">The ultimate Traditional Maroon Wellness Experience</div>
+              </div>
+              <div class="pkg-item-price">SRD 2,500</div>
+            </div>
+            <div class="pkg-item" style="border-color:rgba(184,147,90,.5)">
+              <div>
+                <div class="pkg-item-name" style="color:var(--gold)">Uma Package</div>
+                <div class="pkg-item-detail">Sweti · Dampu · Bakapasi · Full Body Podoscrub · Relaxmassage</div>
+                <div class="pkg-item-detail" style="margin-top:.35rem;font-style:italic;color:rgba(255,255,255,.5)">Women's complete renewal ritual</div>
+              </div>
+              <div class="pkg-item-price">SRD 2,750</div>
+            </div>
+          </div>
+          <div class="pkg-cta">
+            <p class="pkg-note">*Prices excl. 10% BTW</p>
+            <button class="btn-gold" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Package</button>
+          </div>
+        </div>
+
+        <!-- Kids -->
+        <div class="pkg-panel" id="pkg-kids">
+          <div class="pkg-panel-title">Kids Treatments</div>
+          <p class="pkg-panel-desc">Gentle, caring treatments for the little ones — supporting healthy growth, relaxation, and radiant skin.</p>
+          <div class="pkg-items">
+            <div class="pkg-item">
+              <div>
+                <div class="pkg-item-name">Pikin' Nengee</div>
+                <div class="pkg-item-detail">Kids massage (3–12 yrs) · Relieves stress, strengthens immune system, improves sleep</div>
+              </div>
+              <div class="pkg-item-price">SRD 550</div>
+            </div>
+            <div class="pkg-item">
+              <div>
+                <div class="pkg-item-name">Nyoni</div>
+                <div class="pkg-item-detail">Baby massage (0–3 yrs) · Supports healthy physical growth, better sleep and relieves colic</div>
+              </div>
+              <div class="pkg-item-price">SRD 450</div>
+            </div>
+            <div class="pkg-item">
+              <div>
+                <div class="pkg-item-name">Pikin' Package</div>
+                <div class="pkg-item-detail">Podoscrub & Relaxmassage · For fresh, soft and radiant skin</div>
+              </div>
+              <div class="pkg-item-price">SRD 1,000</div>
+            </div>
+          </div>
+          <div class="pkg-cta">
+            <p class="pkg-note">*Prices excl. 10% BTW</p>
+            <button class="btn-gold" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Package</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner fade-up">
+    <p class="section-eyebrow" style="text-align:center">Reserve Your Session</p>
+    <h2 class="section-title" style="text-align:center">Book a <em>Treatment</em></h2>
+    <div class="divider" style="margin:1.5rem auto"></div>
+    <p class="section-body" style="text-align:center;margin:0 auto">Fill in the form below and our team will confirm your appointment within 24 hours.</p>
+
+    <div class="booking-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+597 ...">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Treatment / Package</label>
+          <select>
+            <option value="">Select a treatment...</option>
+            <optgroup label="Individual Treatments">
+              <option>Sweti — SRD 600</option>
+              <option>Dampu — SRD 700</option>
+              <option>Ali Skin — SRD 800</option>
+              <option>Relax Massage — SRD 650</option>
+              <option>Deep Tissue — SRD 700</option>
+              <option>Podo Siri (Full Body Scrub) — SRD 750</option>
+              <option>Bakapasi (Vaginale Stoom) — SRD 600</option>
+            </optgroup>
+            <optgroup label="Traditional Packages">
+              <option>Sweti & Dampu — SRD 1,200</option>
+              <option>Sweti, Dampu & Relax — SRD 1,750</option>
+              <option>Podo, Dampu & Relax — SRD 2,000</option>
+            </optgroup>
+            <optgroup label="Signature Packages">
+              <option>Package+ — SRD 2,500</option>
+              <option>Uma Package — SRD 2,750</option>
+            </optgroup>
+            <optgroup label="Kids Treatments">
+              <option>Pikin' Nengee — SRD 550</option>
+              <option>Nyoni — SRD 450</option>
+              <option>Pikin' Package — SRD 1,000</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full">
+          <label>Additional Notes</label>
+          <textarea placeholder="Any health conditions or special requests we should know about..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit">Request Appointment</button>
+    </div>
+
+    <p class="booking-alt" style="text-align:center">Prefer to call or message? Reach us via <a href="#">WhatsApp</a> or call <a href="#">+597 000-0000</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Mokisa</div>
+      <p class="footer-tagline">Traditional Maroon Wellness Centre — where ancestral healing wisdom meets modern care. Paramaribo, Suriname.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#home" onclick="event.preventDefault();document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</a></li>
+        <li><a href="#about" onclick="event.preventDefault();document.getElementById('about').scrollIntoView({behavior:'smooth'})">About Us</a></li>
+        <li><a href="#treatments" onclick="event.preventDefault();document.getElementById('treatments').scrollIntoView({behavior:'smooth'})">Treatments</a></li>
+        <li><a href="#packages" onclick="event.preventDefault();document.getElementById('packages').scrollIntoView({behavior:'smooth'})">Packages</a></li>
+        <li><a href="#booking" onclick="event.preventDefault();document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li style="color:rgba(255,255,255,.3);font-size:.82rem;font-weight:300;margin-top:.5rem">Paramaribo, Suriname</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-note">© 2026 Mokisa Wellness. All rights reserved.</span>
+    <span class="footer-note">All prices excl. 10% BTW</span>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('mainNav');
+  if(window.scrollY>60)nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+function showPkg(name){
+  document.querySelectorAll('.pkg-tab').forEach((t,i)=>{
+    t.classList.remove('active');
+    if(t.textContent.toLowerCase().trim()===name||
+      (name==='traditional'&&i===0)||(name==='therapeutic'&&i===1)||
+      (name==='podo'&&i===2)||(name==='signature'&&i===3)||(name==='kids'&&i===4))
+      t.classList.add('active');
+  });
+  document.querySelectorAll('.pkg-panel').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById('pkg-'+name);
+  if(panel)panel.classList.add('active');
+}
+
+document.querySelectorAll('.pkg-tab').forEach((tab,i)=>{
+  const names=['traditional','therapeutic','podo','signature','kids'];
+  tab.onclick=()=>showPkg(names[i]);
+});
+</script>
+</body>
+</html>
